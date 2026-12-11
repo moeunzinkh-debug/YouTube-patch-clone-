@@ -24,13 +24,16 @@ private val compatibility = Compatibility(
     targets = listOf(AppTarget(version = "9.23.0", minSdk = 24, isExperimental = true))
 )
 
-private object ApplicationOnCreateFingerprint : Fingerprint(
-    definingClass = "Ltv/danmaku/bili/HiltApplication;",
-    name = "onCreate",
-    accessFlags = listOf(AccessFlags.PUBLIC),
+private object MainActivityConstructorFingerprint : Fingerprint(
+    definingClass = "Ltv/danmaku/bili/MainActivityV2;",
+    name = "<init>",
     returnType = "V",
     parameters = listOf()
 )
+
+private fun constructorHookIndex() = MainActivityConstructorFingerprint.method.implementation!!.instructions
+    .indexOfFirst { it.opcode == Opcode.INVOKE_DIRECT }
+    .also { require(it >= 0) { "Bilibili main activity constructor invocation was not found" } } + 1
 
 private object CommunitySubtitleListFingerprint : Fingerprint(
     definingClass = COMMUNITY_VIDEO_SUBTITLE,
@@ -58,7 +61,13 @@ private object IjkPlaybackPositionFingerprint : Fingerprint(
 
 private val bilibiliExtensionPatch = sharedExtensionPatch(
     listOf("bilibili"),
-    ExtensionHook(ApplicationOnCreateFingerprint)
+    ExtensionHook(
+        MainActivityConstructorFingerprint,
+        { method ->
+            method.implementation!!.instructions.indexOfFirst { it.opcode == Opcode.INVOKE_DIRECT }
+                .also { require(it >= 0) { "Bilibili main activity constructor invocation was not found" } } + 1
+        }
+    )
 )
 
 /**
@@ -79,9 +88,9 @@ val bilibiliKhmerVoiceOverPatch = bytecodePatch(
             "Bilibili Khmer voice-over supports only the reviewed 9.23.0 APK"
         }
 
-        ApplicationOnCreateFingerprint.method.addInstruction(
-            0,
-            "invoke-static { p0 }, $EXTENSION->onApplicationCreate(Landroid/app/Application;)V"
+        MainActivityConstructorFingerprint.method.addInstruction(
+            constructorHookIndex(),
+            "invoke-static { p0 }, $EXTENSION->onActivityCreate(Landroid/app/Activity;)V"
         )
 
         listOf(CommunitySubtitleListFingerprint, ApiSubtitleListFingerprint).forEach { fingerprint ->
