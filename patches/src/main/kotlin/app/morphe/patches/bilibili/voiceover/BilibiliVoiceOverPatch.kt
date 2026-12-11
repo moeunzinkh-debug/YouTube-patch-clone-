@@ -31,10 +31,6 @@ private object MainActivityConstructorFingerprint : Fingerprint(
     parameters = listOf()
 )
 
-private fun constructorHookIndex() = MainActivityConstructorFingerprint.method.implementation!!.instructions
-    .indexOfFirst { it.opcode == Opcode.INVOKE_DIRECT }
-    .also { require(it >= 0) { "Bilibili main activity constructor invocation was not found" } } + 1
-
 private object CommunitySubtitleListFingerprint : Fingerprint(
     definingClass = COMMUNITY_VIDEO_SUBTITLE,
     name = "getSubtitlesList",
@@ -88,10 +84,14 @@ val bilibiliKhmerVoiceOverPatch = bytecodePatch(
             "Bilibili Khmer voice-over supports only the reviewed 9.23.0 APK"
         }
 
-        MainActivityConstructorFingerprint.method.addInstruction(
-            constructorHookIndex(),
-            "invoke-static { p0 }, $EXTENSION->onActivityCreate(Landroid/app/Activity;)V"
-        )
+        MainActivityConstructorFingerprint.method.apply {
+            val hookIndex = implementation!!.instructions.indexOfFirst { it.opcode == Opcode.INVOKE_DIRECT }
+            require(hookIndex >= 0) { "Bilibili main activity constructor invocation was not found" }
+            addInstruction(
+                hookIndex + 1,
+                "invoke-static { p0 }, $EXTENSION->onActivityCreate(Landroid/app/Activity;)V"
+            )
+        }
 
         listOf(CommunitySubtitleListFingerprint, ApiSubtitleListFingerprint).forEach { fingerprint ->
             fingerprint.method.apply {
