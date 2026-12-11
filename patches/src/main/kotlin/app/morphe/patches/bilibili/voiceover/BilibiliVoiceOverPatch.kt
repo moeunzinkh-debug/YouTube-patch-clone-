@@ -24,7 +24,7 @@ private val compatibility = Compatibility(
     apkFileType = ApkFileType.APK_REQUIRED,
     appIconColor = 0x1689D8,
     // The host APK itself supports API 24, while the shared Morphe translation runtime starts at 26.
-    targets = listOf(AppTarget(version = "9.23.0", minSdk = 26))
+    targets = listOf(AppTarget(version = "9.23.0", minSdk = 26, isExperimental = true))
 )
 
 private object ApplicationOnCreateFingerprint : Fingerprint(
