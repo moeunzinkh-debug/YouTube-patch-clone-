@@ -75,8 +75,7 @@ private val bilibiliExtensionPatch = sharedExtensionPatch(
 @Suppress("unused")
 val bilibiliKhmerVoiceOverPatch = bytecodePatch(
     name = "Bilibili Khmer subtitle voice-over",
-    description = "Adds a player button and bottom sheet that translate subtitle/CC tracks to Khmer with Google Translate and Khmer TTS.",
-    default = false
+    description = "Adds a player button and bottom sheet that translate subtitle/CC tracks to Khmer with Google Translate and Khmer TTS."
 ) {
     dependsOn(bilibiliExtensionPatch)
     compatibleWith(compatibility)
