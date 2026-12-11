@@ -74,7 +74,7 @@ jobs:
             --include-experimental --out "$RUNNER_TEMP/bilibili-output/patches.txt"
           grep -F -B4 -A8 'Bilibili Khmer subtitle voice-over' "$RUNNER_TEMP/bilibili-output/patches.txt" | while IFS= read -r line; do echo "::warning::PATCH-LIST $line"; done
           if ! java -Xmx5g -jar "$cli" patch "$RUNNER_TEMP/bilibili-tools/_9.23.0.apk" \
-              --patches "$bundle" --exclusive -e 'Bilibili Khmer subtitle voice-over' --force \
+              --patches "$bundle" --exclusive -e 'Bilibili Khmer subtitle voice-over' --prerelease --force \
               --unsigned --out "$RUNNER_TEMP/bilibili-tools/patched.apk" \
               --result-file "$RUNNER_TEMP/bilibili-tools/result.json" > "$RUNNER_TEMP/bilibili-tools/patch.log" 2>&1; then
             { head -80 "$RUNNER_TEMP/bilibili-tools/patch.log"; echo '--- patch log tail ---'; tail -80 "$RUNNER_TEMP/bilibili-tools/patch.log"; } | while IFS= read -r line; do echo "::error::$line"; done
