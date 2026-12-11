@@ -77,6 +77,8 @@ jobs:
               --patches "$bundle" --exclusive --ei 5 --force \
               --unsigned --out "$RUNNER_TEMP/bilibili-tools/patched.apk" \
               --result-file "$RUNNER_TEMP/bilibili-tools/result.json" > "$RUNNER_TEMP/bilibili-tools/patch.log" 2>&1; then
+            cp "$RUNNER_TEMP/bilibili-tools/patch.log" "$RUNNER_TEMP/bilibili-output/patch.log"
+            test ! -f "$RUNNER_TEMP/bilibili-tools/result.json" || cp "$RUNNER_TEMP/bilibili-tools/result.json" "$RUNNER_TEMP/bilibili-output/result.json"
             { head -80 "$RUNNER_TEMP/bilibili-tools/patch.log"; echo '--- patch log tail ---'; tail -80 "$RUNNER_TEMP/bilibili-tools/patch.log"; } | while IFS= read -r line; do echo "::error::$line"; done
             exit 1
           fi
@@ -87,6 +89,7 @@ jobs:
           sha256sum "$RUNNER_TEMP/bilibili-output/bundle.mpp" > "$RUNNER_TEMP/bilibili-output/bundle.mpp.sha256"
           echo '::notice::The reviewed APK was patched and structurally verified without installation or execution.'
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: bilibili-khmer-voiceover-static-validation
           if-no-files-found: error
@@ -94,4 +97,6 @@ jobs:
             ${{ runner.temp }}/bilibili-output/bundle.mpp
             ${{ runner.temp }}/bilibili-output/bundle.mpp.sha256
             ${{ runner.temp }}/bilibili-output/patches.txt
+            ${{ runner.temp }}/bilibili-output/patch.log
+            ${{ runner.temp }}/bilibili-output/result.json
             ${{ runner.temp }}/bilibili-output/validation.json
