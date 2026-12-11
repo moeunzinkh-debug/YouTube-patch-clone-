@@ -35,7 +35,7 @@ private object ApplicationOnCreateFingerprint : Fingerprint(
 private object MainActivityOnCreateFingerprint : Fingerprint(
     definingClass = "Ltv/danmaku/bili/MainActivityV2;",
     name = "onCreate",
-    accessFlags = listOf(AccessFlags.PUBLIC),
+    accessFlags = listOf(AccessFlags.PROTECTED),
     returnType = "V",
     parameters = listOf("Landroid/os/Bundle;")
 )
