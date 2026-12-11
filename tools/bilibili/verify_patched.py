@@ -7,7 +7,7 @@ from pathlib import Path
 SHA='03c02050381bc0b3f9d15e988dfec19a8bf16b58897c0e6288d176c45e4bafb4'
 DEX=re.compile(r'classes(?:[2-9]|[1-9][0-9]+)?\.dex\Z')
 EXT='Lapp/morphe/extension/bilibili/voiceover/BilibiliVoiceOver;'
-EXPECTED={'onActivityCreate','onSubtitleTracks','onPlaybackPosition'}
+EXPECTED={'onApplicationCreate','onActivityCreate','onSubtitleTracks','onPlaybackPosition'}
 
 def sha(path):
  h=hashlib.sha256()

@@ -32,14 +32,6 @@ private object ApplicationOnCreateFingerprint : Fingerprint(
     parameters = listOf()
 )
 
-private object MainActivityOnCreateFingerprint : Fingerprint(
-    definingClass = "Ltv/danmaku/bili/MainActivityV2;",
-    name = "onCreate",
-    accessFlags = listOf(AccessFlags.PROTECTED),
-    returnType = "V",
-    parameters = listOf("Landroid/os/Bundle;")
-)
-
 private object CommunitySubtitleListFingerprint : Fingerprint(
     definingClass = COMMUNITY_VIDEO_SUBTITLE,
     name = "getSubtitlesList",
@@ -66,8 +58,7 @@ private object IjkPlaybackPositionFingerprint : Fingerprint(
 
 private val bilibiliExtensionPatch = sharedExtensionPatch(
     listOf("bilibili"),
-    ExtensionHook(ApplicationOnCreateFingerprint),
-    ExtensionHook(MainActivityOnCreateFingerprint)
+    ExtensionHook(ApplicationOnCreateFingerprint)
 )
 
 /**
@@ -88,9 +79,9 @@ val bilibiliKhmerVoiceOverPatch = bytecodePatch(
             "Bilibili Khmer voice-over supports only the reviewed 9.23.0 APK"
         }
 
-        MainActivityOnCreateFingerprint.method.addInstruction(
+        ApplicationOnCreateFingerprint.method.addInstruction(
             0,
-            "invoke-static { p0 }, $EXTENSION->onActivityCreate(Landroid/app/Activity;)V"
+            "invoke-static { p0 }, $EXTENSION->onApplicationCreate(Landroid/app/Application;)V"
         )
 
         listOf(CommunitySubtitleListFingerprint, ApiSubtitleListFingerprint).forEach { fingerprint ->

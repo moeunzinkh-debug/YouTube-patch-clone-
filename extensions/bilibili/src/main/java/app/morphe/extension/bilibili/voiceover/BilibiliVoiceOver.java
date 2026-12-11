@@ -1,10 +1,12 @@
 package app.morphe.extension.bilibili.voiceover;
 
 import android.app.Activity;
+import android.app.Application;
 import android.app.Dialog;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.media.MediaPlayer;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -53,8 +55,27 @@ public final class BilibiliVoiceOver {
     private static volatile long positionHintRealtime;
     private static volatile int lastCue = -1;
     private static volatile MediaPlayer player;
+    private static volatile boolean lifecycleRegistered;
 
     private BilibiliVoiceOver() {}
+
+    public static synchronized void onApplicationCreate(Application application) {
+        if (lifecycleRegistered) return;
+        lifecycleRegistered = true;
+        application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
+            @Override public void onActivityCreated(Activity host, Bundle state) {
+                if ("tv.danmaku.bili.MainActivityV2".equals(host.getClass().getName())) {
+                    onActivityCreate(host);
+                }
+            }
+            @Override public void onActivityStarted(Activity activity) {}
+            @Override public void onActivityResumed(Activity activity) {}
+            @Override public void onActivityPaused(Activity activity) {}
+            @Override public void onActivityStopped(Activity activity) {}
+            @Override public void onActivitySaveInstanceState(Activity activity, Bundle state) {}
+            @Override public void onActivityDestroyed(Activity activity) {}
+        });
+    }
 
     public static void onActivityCreate(Activity host) {
         activity = new WeakReference<>(host);
