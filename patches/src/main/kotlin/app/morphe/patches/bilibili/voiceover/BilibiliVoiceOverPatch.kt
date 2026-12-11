@@ -4,6 +4,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patches.all.misc.extension.ExtensionHook
@@ -19,7 +20,8 @@ private const val API_VIDEO_SUBTITLE = "Lcom/bapis/bilibili/subtitle/VideoSubtit
 private val compatibility = Compatibility(
     name = "Bilibili",
     packageName = "tv.danmaku.bili",
-    appIconColor = 0x1689D8
+    appIconColor = 0x1689D8,
+    targets = listOf(AppTarget(version = "9.23.0", minSdk = 24, isExperimental = true))
 )
 
 private object ApplicationOnCreateFingerprint : Fingerprint(
