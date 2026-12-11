@@ -3,6 +3,7 @@ import com.android.build.api.dsl.ApplicationExtension
 dependencies {
     implementation(project(":extensions:shared:library"))
     compileOnly(libs.annotation)
+    compileOnly(libs.morphe.extensions.library)
 }
 
 configure<ApplicationExtension> {
