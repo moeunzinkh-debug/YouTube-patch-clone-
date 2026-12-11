@@ -23,7 +23,8 @@ private val compatibility = Compatibility(
     packageName = "tv.danmaku.bili",
     apkFileType = ApkFileType.APK_REQUIRED,
     appIconColor = 0x1689D8,
-    targets = listOf(AppTarget(version = "9.23.0", minSdk = 24))
+    // The host APK itself supports API 24, while the shared Morphe translation runtime starts at 26.
+    targets = listOf(AppTarget(version = "9.23.0", minSdk = 26))
 )
 
 private object ApplicationOnCreateFingerprint : Fingerprint(
