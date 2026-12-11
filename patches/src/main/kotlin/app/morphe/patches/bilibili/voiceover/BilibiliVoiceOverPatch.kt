@@ -2,6 +2,7 @@ package app.morphe.patches.bilibili.voiceover
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
@@ -58,6 +59,14 @@ private object ApiSubtitleListFingerprint : Fingerprint(
     parameters = listOf()
 )
 
+private object IjkPlaybackPositionFingerprint : Fingerprint(
+    definingClass = "Lcom/bilibili/ijk/player/IJKMediaPlayer;",
+    name = "getCurrentPosition",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "J",
+    parameters = listOf()
+)
+
 private val bilibiliExtensionPatch = sharedExtensionPatch(
     listOf("bilibili"),
     ExtensionHook(ApplicationOnCreateFingerprint),
@@ -90,6 +99,23 @@ val bilibiliKhmerVoiceOverPatch = bytecodePatch(
                 addInstruction(
                     returnIndex,
                     "invoke-static { v$register }, $EXTENSION->onSubtitleTracks(Ljava/util/List;)V"
+                )
+            }
+        }
+
+        IjkPlaybackPositionFingerprint.method.apply {
+            val returnIndices = implementation!!.instructions.mapIndexedNotNull { index, instruction ->
+                index.takeIf { instruction.opcode == Opcode.RETURN_WIDE }
+            }
+            require(returnIndices.isNotEmpty()) { "Bilibili IJK playback-position returns were not found" }
+            returnIndices.asReversed().forEach { index ->
+                val register = getInstruction<OneRegisterInstruction>(index).registerA
+                addInstructions(
+                    index,
+                    """
+                        invoke-static { v$register, v${register + 1} }, $EXTENSION->onPlaybackPosition(J)J
+                        move-result-wide v$register
+                    """
                 )
             }
         }
