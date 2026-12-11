@@ -1,0 +1,97 @@
+package app.morphe.patches.bilibili.voiceover
+
+import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.ApkFileType
+import app.morphe.patcher.patch.AppTarget
+import app.morphe.patcher.patch.Compatibility
+import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patches.all.misc.extension.ExtensionHook
+import app.morphe.patches.all.misc.extension.sharedExtensionPatch
+import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+
+private const val EXTENSION = "Lapp/morphe/extension/bilibili/voiceover/BilibiliVoiceOver;"
+private const val COMMUNITY_VIDEO_SUBTITLE = "Lcom/bapis/bilibili/community/service/dm/v1/VideoSubtitle;"
+private const val API_VIDEO_SUBTITLE = "Lcom/bapis/bilibili/subtitle/VideoSubtitle;"
+
+private val compatibility = Compatibility(
+    name = "Bilibili",
+    packageName = "tv.danmaku.bili",
+    apkFileType = ApkFileType.APK_REQUIRED,
+    appIconColor = 0x1689D8,
+    signatures = setOf("93ba270f5521139ecafe4bb638ac5b1198bc548f62d9fd8f8580a079faf5910e"),
+    targets = listOf(AppTarget(version = "9.23.0", minSdk = 24))
+)
+
+private object ApplicationOnCreateFingerprint : Fingerprint(
+    definingClass = "Ltv/danmaku/bili/HiltApplication;",
+    name = "onCreate",
+    accessFlags = listOf(AccessFlags.PUBLIC),
+    returnType = "V",
+    parameters = listOf()
+)
+
+private object MainActivityOnCreateFingerprint : Fingerprint(
+    definingClass = "Ltv/danmaku/bili/MainActivityV2;",
+    name = "onCreate",
+    accessFlags = listOf(AccessFlags.PUBLIC),
+    returnType = "V",
+    parameters = listOf("Landroid/os/Bundle;")
+)
+
+private object CommunitySubtitleListFingerprint : Fingerprint(
+    definingClass = COMMUNITY_VIDEO_SUBTITLE,
+    name = "getSubtitlesList",
+    accessFlags = listOf(AccessFlags.PUBLIC),
+    returnType = "Ljava/util/List;",
+    parameters = listOf()
+)
+
+private object ApiSubtitleListFingerprint : Fingerprint(
+    definingClass = API_VIDEO_SUBTITLE,
+    name = "getSubtitlesList",
+    accessFlags = listOf(AccessFlags.PUBLIC),
+    returnType = "Ljava/util/List;",
+    parameters = listOf()
+)
+
+private val bilibiliExtensionPatch = sharedExtensionPatch(
+    listOf("bilibili"),
+    ExtensionHook(ApplicationOnCreateFingerprint),
+    ExtensionHook(MainActivityOnCreateFingerprint)
+)
+
+/**
+ * Adds a Bilibili player overlay and Khmer subtitle voice-over. Every host hook is tied to the
+ * reviewed 9.23.0 protobuf and activity descriptors; a changed APK fails closed.
+ */
+@Suppress("unused")
+val bilibiliKhmerVoiceOverPatch = bytecodePatch(
+    name = "Bilibili Khmer subtitle voice-over",
+    description = "Adds a player button and bottom sheet that translate subtitle/CC tracks to Khmer with Google Translate and Khmer TTS."
+) {
+    dependsOn(bilibiliExtensionPatch)
+    compatibleWith(compatibility)
+
+    execute {
+        MainActivityOnCreateFingerprint.method.addInstruction(
+            0,
+            "invoke-static { p0 }, $EXTENSION->onActivityCreate(Landroid/app/Activity;)V"
+        )
+
+        listOf(CommunitySubtitleListFingerprint, ApiSubtitleListFingerprint).forEach { fingerprint ->
+            fingerprint.method.apply {
+                val returnIndex = implementation!!.instructions.indexOfFirst { it.opcode == Opcode.RETURN_OBJECT }
+                require(returnIndex >= 0) { "Bilibili subtitle list return instruction was not found" }
+                val register = getInstruction<OneRegisterInstruction>(returnIndex).registerA
+                addInstruction(
+                    returnIndex,
+                    "invoke-static { v$register }, $EXTENSION->onSubtitleTracks(Ljava/util/List;)V"
+                )
+            }
+        }
+    }
+}
