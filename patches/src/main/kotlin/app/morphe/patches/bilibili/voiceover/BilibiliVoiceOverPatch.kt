@@ -23,7 +23,6 @@ private val compatibility = Compatibility(
     packageName = "tv.danmaku.bili",
     apkFileType = ApkFileType.APK_REQUIRED,
     appIconColor = 0x1689D8,
-    signatures = setOf("93ba270f5521139ecafe4bb638ac5b1198bc548f62d9fd8f8580a079faf5910e"),
     targets = listOf(AppTarget(version = "9.23.0", minSdk = 24))
 )
 
