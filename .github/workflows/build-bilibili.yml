@@ -67,7 +67,7 @@ jobs:
               --patches "$bundle" --exclusive -e 'Bilibili Khmer subtitle voice-over' \
               --unsigned --bytecode-mode FULL --out "$RUNNER_TEMP/bilibili-tools/patched.apk" \
               --result-file "$RUNNER_TEMP/bilibili-tools/result.json" > "$RUNNER_TEMP/bilibili-tools/patch.log" 2>&1; then
-            tail -60 "$RUNNER_TEMP/bilibili-tools/patch.log" | while IFS= read -r line; do echo "::error::$line"; done
+            { head -80 "$RUNNER_TEMP/bilibili-tools/patch.log"; echo '--- patch log tail ---'; tail -80 "$RUNNER_TEMP/bilibili-tools/patch.log"; } | while IFS= read -r line; do echo "::error::$line"; done
             exit 1
           fi
           python3 -m pip install --disable-pip-version-check 'androguard==4.1.3'
