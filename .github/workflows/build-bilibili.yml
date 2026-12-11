@@ -46,7 +46,17 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          ./gradlew :patches:test :patches:buildAndroid --no-daemon --max-workers=2 --stacktrace 2>&1 | tee "$RUNNER_TEMP/bilibili-build.log"
+          : > "$RUNNER_TEMP/bilibili-build.log"
+          for attempt in 1 2 3; do
+            if ./gradlew :patches:test :patches:buildAndroid --no-daemon --max-workers=2 --stacktrace 2>&1 | tee -a "$RUNNER_TEMP/bilibili-build.log"; then
+              exit 0
+            fi
+            if ! grep -q "Plugin \[id: 'app.morphe.patches'.*was not found" "$RUNNER_TEMP/bilibili-build.log" || [[ "$attempt" == 3 ]]; then
+              exit 1
+            fi
+            echo "GitHub Packages did not answer on attempt $attempt; retrying dependency resolution." | tee -a "$RUNNER_TEMP/bilibili-build.log"
+            sleep $((attempt * 10))
+          done
       - name: Report build diagnostics
         if: failure()
         shell: bash
