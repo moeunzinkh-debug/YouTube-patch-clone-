@@ -5,7 +5,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.ApkFileType
-import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patches.all.misc.extension.ExtensionHook
@@ -22,9 +21,7 @@ private val compatibility = Compatibility(
     name = "Bilibili",
     packageName = "tv.danmaku.bili",
     apkFileType = ApkFileType.APK_REQUIRED,
-    appIconColor = 0x1689D8,
-    // The host APK itself supports API 24, while the shared Morphe translation runtime starts at 26.
-    targets = listOf(AppTarget(version = "9.23.0", minSdk = 26, isExperimental = true))
+    appIconColor = 0x1689D8
 )
 
 private object ApplicationOnCreateFingerprint : Fingerprint(
@@ -87,6 +84,10 @@ val bilibiliKhmerVoiceOverPatch = bytecodePatch(
     compatibleWith(compatibility)
 
     execute {
+        require(packageMetadata.versionName == "9.23.0") {
+            "Bilibili Khmer voice-over supports only the reviewed 9.23.0 APK"
+        }
+
         MainActivityOnCreateFingerprint.method.addInstruction(
             0,
             "invoke-static { p0 }, $EXTENSION->onActivityCreate(Landroid/app/Activity;)V"
