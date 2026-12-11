@@ -62,7 +62,7 @@ jobs:
           cli="$RUNNER_TEMP/bilibili-tools/morphe-desktop-1.20.0-dev.1-all.jar"
           java -Xmx5g -jar "$cli" list-patches --patches "$bundle" --with-packages --with-versions \
             --include-experimental --out "$RUNNER_TEMP/bilibili-output/patches.txt"
-          grep -F 'Bilibili Khmer subtitle voice-over' "$RUNNER_TEMP/bilibili-output/patches.txt"
+          grep -F -B4 -A8 'Bilibili Khmer subtitle voice-over' "$RUNNER_TEMP/bilibili-output/patches.txt" | while IFS= read -r line; do echo "::warning::PATCH-LIST $line"; done
           if ! java -Xmx5g -jar "$cli" patch "$RUNNER_TEMP/bilibili-tools/_9.23.0.apk" \
               --patches "$bundle" --exclusive -e 'Bilibili Khmer subtitle voice-over' \
               --unsigned --bytecode-mode FULL --out "$RUNNER_TEMP/bilibili-tools/patched.apk" \
