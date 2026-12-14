@@ -7,7 +7,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patches.all.misc.extension.ExtensionHook
 import app.morphe.patches.all.misc.extension.sharedExtensionPatch
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -55,16 +54,7 @@ private object IjkPlaybackPositionFingerprint : Fingerprint(
     parameters = listOf()
 )
 
-private val bilibiliExtensionPatch = sharedExtensionPatch(
-    listOf("bilibili"),
-    ExtensionHook(
-        MainActivityConstructorFingerprint,
-        { method ->
-            method.implementation!!.instructions.indexOfFirst { it.opcode == Opcode.INVOKE_DIRECT }
-                .also { require(it >= 0) { "Bilibili main activity constructor invocation was not found" } } + 1
-        }
-    )
-)
+private val bilibiliExtensionPatch = sharedExtensionPatch(listOf("bilibili"))
 
 /**
  * Adds a Bilibili player overlay and Khmer subtitle voice-over. Every host hook is tied to the

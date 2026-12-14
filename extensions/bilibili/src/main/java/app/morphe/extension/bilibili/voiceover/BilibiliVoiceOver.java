@@ -36,6 +36,7 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.translation.TextTranslator;
 
 /** Bilibili-specific subtitle integration; all host objects are handled reflectively. */
@@ -58,7 +59,20 @@ public final class BilibiliVoiceOver {
 
     public static void onActivityCreate(Activity host) {
         activity = new WeakReference<>(host);
-        MAIN.post(() -> installButton(host));
+        // The hook runs immediately after the Activity constructor. At that point Android has not
+        // attached the base context or created the window yet, so extension initialization must be
+        // deferred until the launch message has completed.
+        MAIN.postDelayed(() -> initializeAndInstall(host), 1200);
+    }
+
+    private static void initializeAndInstall(Activity host) {
+        try {
+            if (host.isFinishing() || host.isDestroyed()) return;
+            Utils.setContext(host);
+            installButton(host);
+        } catch (Throwable ignored) {
+            // An optional overlay must never prevent the host application from starting.
+        }
     }
 
     /** Called from both subtitle protobuf variants in 9.23.0. */
@@ -79,7 +93,7 @@ public final class BilibiliVoiceOver {
         if (!found.isEmpty()) {
             tracks = Collections.unmodifiableList(found);
             Activity host = activity.get();
-            if (host != null) MAIN.post(() -> installButton(host));
+            if (host != null) MAIN.post(() -> initializeAndInstall(host));
         }
     }
 

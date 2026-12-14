@@ -2,7 +2,7 @@ name: Build and validate Bilibili Khmer subtitle voice-over
 
 on:
   push:
-    branches: [arena/56af8e2c-youtube-patch-clone]
+    branches: ['**']
     paths:
       - 'extensions/bilibili/**'
       - 'patches/src/main/kotlin/app/morphe/patches/bilibili/**'
