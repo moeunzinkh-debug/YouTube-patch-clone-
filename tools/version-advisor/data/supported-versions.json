@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T20:44:10Z",
+  "generatedAt": "2026-12-15T10:00:05Z",
   "generator": "youtube-version-advisor/1.0.0",
   "youtubePackage": "com.google.android.youtube",
   "local": {
@@ -59,112 +59,105 @@
         "androidMin": "8.0"
       }
     ],
-    "checkedAt": "2026-12-04T20:44:10Z"
+    "checkedAt": "2026-12-15T10:00:05Z"
   },
   "upstream": {
     "label": "Upstream Morphe patch bundle (latest)",
     "source": "MorpheApp/morphe-patches@main",
-    "patchVersion": "2.5.0",
-    "patchCount": 289,
+    "patchVersion": "2.6.0",
+    "patchCount": 311,
     "versions": [
       {
-        "version": "21.47.483",
+        "version": "21.49.128",
         "minSdk": 29,
         "experimental": true,
-        "patchCount": 133,
+        "patchCount": 141,
+        "androidMin": "10"
+      },
+      {
+        "version": "21.47.485",
+        "minSdk": 29,
+        "experimental": true,
+        "patchCount": 141,
         "androidMin": "10"
       },
       {
         "version": "21.46.524",
         "minSdk": 29,
         "experimental": true,
-        "patchCount": 133,
-        "androidMin": "10"
-      },
-      {
-        "version": "21.45.90",
-        "minSdk": 29,
-        "experimental": true,
-        "patchCount": 133,
+        "patchCount": 141,
         "androidMin": "10"
       },
       {
         "version": "21.35.448",
         "minSdk": 29,
         "experimental": false,
-        "patchCount": 133,
-        "androidMin": "10"
-      },
-      {
-        "version": "21.30.216",
-        "minSdk": 29,
-        "experimental": false,
-        "patchCount": 133,
+        "patchCount": 141,
         "androidMin": "10"
       },
       {
         "version": "21.28.208",
         "minSdk": 29,
         "experimental": false,
-        "patchCount": 133,
+        "patchCount": 141,
         "androidMin": "10"
       },
       {
         "version": "21.23.492",
         "minSdk": 28,
         "experimental": false,
-        "patchCount": 133,
+        "patchCount": 141,
         "androidMin": "9"
       },
       {
         "version": "20.26.46",
         "minSdk": 26,
         "experimental": false,
-        "patchCount": 133,
+        "patchCount": 141,
         "androidMin": "8.0"
       }
     ],
-    "checkedAt": "2026-12-04T20:44:10Z",
-    "manifestSha": "f2b0393231ea43c7d378801c9ebe4a6f5f644753",
+    "checkedAt": "2026-12-15T10:00:05Z",
+    "manifestSha": "fbf2c18c735663d7cf232b92fb89a1f40c850a56",
     "url": "https://github.com/MorpheApp/morphe-patches/blob/main/patches-list.json",
-    "etag": "\"f2b0393231ea43c7d378801c9ebe4a6f5f644753\"",
+    "etag": "\"fbf2c18c735663d7cf232b92fb89a1f40c850a56\"",
     "synced": true,
     "release": {
-      "tag": "v2.5.0",
-      "name": "v2.5.0",
-      "publishedAt": "2026-12-04T08:52:51Z",
-      "url": "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.5.0",
-      "etag": "\"9ee54ec15dfb2990ac8a17019fc2ea3ce990ee03d96b592c30d93b1d22e37449\""
+      "tag": "v2.6.0",
+      "name": "v2.6.0",
+      "publishedAt": "2026-12-14T09:40:44Z",
+      "url": "https://github.com/MorpheApp/morphe-patches/releases/tag/v2.6.0",
+      "etag": "\"14a205040df2a62c6f3ea4cf4ac5b2399f6843491450d2e7fab7a6771447b96b\""
     }
   },
   "changes": {
     "added": [
       {
-        "version": "21.47.483",
+        "version": "21.49.128",
         "minSdk": 29,
         "experimental": true,
-        "patchCount": 133,
+        "patchCount": 141,
+        "androidMin": "10"
+      },
+      {
+        "version": "21.47.485",
+        "minSdk": 29,
+        "experimental": true,
+        "patchCount": 141,
         "androidMin": "10"
       },
       {
         "version": "21.46.524",
         "minSdk": 29,
         "experimental": true,
-        "patchCount": 133,
-        "androidMin": "10"
-      },
-      {
-        "version": "21.45.90",
-        "minSdk": 29,
-        "experimental": true,
-        "patchCount": 133,
+        "patchCount": 141,
         "androidMin": "10"
       },
       {
         "version": "21.35.448",
         "minSdk": 29,
         "experimental": false,
-        "patchCount": 133,
+        "patchCount": 141,
         "androidMin": "10"
       }
     ],
@@ -180,6 +173,13 @@
         "version": "21.42.241",
         "minSdk": 29,
         "experimental": true,
+        "patchCount": 110,
+        "androidMin": "10"
+      },
+      {
+        "version": "21.30.216",
+        "minSdk": 29,
+        "experimental": false,
         "patchCount": 110,
         "androidMin": "10"
       },
