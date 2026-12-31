@@ -42,14 +42,14 @@
 
 ## ការផ្ទៀងផ្ទាត់
 
-[Actions run 40799144878](https://github.com/moeunzinkh-debug/YouTube-patch-clone-/actions/runs/40799144878) បាន៖
+[Actions run 52901066284](https://github.com/moeunzinkh-debug/YouTube-patch-clone-/actions/runs/52901066284) (bundle **0.5.0-dev.4**) បាន៖
 
 - Compile `.mpp` ដាច់ដោយឡែក និងពិនិត្យ selectors ទាំង ១២ ក្នុង Morphe Desktop; Quick Return បិទជាមុន។
 - សាកល្បងចន្លោះពេលចុច និងការកំណត់គោលដៅអេក្រង់តាម Java host tests/stubs។ នេះមិនមែនជាការសាក Android ពិតទេ។
 - អនុវត្ត `.mpp` លើ APK ដើមដោយ **Morphe Desktop v1.19.1** បីរបៀប៖ Quick Return តែមួយ, Pull Refresh តែមួយ និងទាំងពីររួមជាមួយមុខងារផ្សេងៗ។ ការពិនិត្យ DEX បានឃើញ hooks នៅ click handlers ខណៈផ្លូវ tab ដើម និង programmatic selection នៅដដែល; Hermes មិនផ្លាស់ប្ដូរក្នុង Quick Return តែមួយ។
 - ពិនិត្យ combined Hermes, membership client gates, native reload hook និង MicroG visibility។ **មិនបាន** សាក Android Manager UI, ការដំឡើង/runtime លើទូរសព្ទ ឬ server entitlement។
 
-Combined output Hermes SHA-256: `97bbf6a26444dd5755173800eae31579e972df1d1e54777d4dd68be7f7c89892`។ Bundle SHA-256 នៅ [`bundle.mpp.sha256`](bundle.mpp.sha256); លទ្ធផលលម្អិតនៅ [`quick-validation.json`](quick-validation.json), [`morphe-validation.json`](morphe-validation.json) និង [`build-status.json`](build-status.json)។
+Combined output Hermes SHA-256: `5807070b0b33b8c191d2a5537c1802f2612cc12b45a4296a5a24934ec836b1df`។ Bundle 0.5.0-dev.4 SHA-256: `56e82ace87929aef13f70c0607dceaa7e998bf020081493e36c1d37af0917eb7` (79182 bytes)។ រត់មុនដោយ [run 40799144878](https://github.com/moeunzinkh-debug/YouTube-patch-clone-/actions/runs/40799144878) សម្រាប់ bundle 0.5.0-dev.3។ Bundle SHA-256 នៅ [`bundle.mpp.sha256`](bundle.mpp.sha256); លទ្ធផលលម្អិតនៅ [`quick-validation.json`](quick-validation.json), [`morphe-validation.json`](morphe-validation.json) និង [`build-status.json`](build-status.json)។
 
 ## APK splits និងការបង្កើត
 
