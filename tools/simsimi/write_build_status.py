@@ -20,7 +20,7 @@ patches = status['implemented_patches']
 if name not in patches:
     patches.append(name)
 status.update({
-    'version': '0.5.0-dev.3',
+    'version': '0.5.0-dev.4',
     'target_versions': ['9.2.3', '9.2.6'],
     'target_version_codes': {'9.2.3': '1119001', '9.2.6': '1125001'},
     'compatibility_note': '9.2.6 has a separately reviewed Hermes/native profile and is applied by CI to the exact uploaded APK. Daily bonus has separately pinned membership-loader branch transforms for 9.2.3 and 9.2.6; currentAdmobState and server reward handling remain intact.',

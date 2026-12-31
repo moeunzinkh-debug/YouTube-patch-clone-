@@ -1,6 +1,9 @@
 # SimSimi patches — កំណែសាកល្បង ដាច់ដោយឡែកពី YouTube
 
-**Morphe bundle:** [`bundle.mpp`](bundle.mpp), **0.5.0-dev.3**។ សម្រាប់ **SimSimi 9.2.3 និង 9.2.6** (`com.ismaker.android.simsimi`, Android API 24+)។ នេះជា `.mpp` សម្រាប់ Morphe Manager មិនមែន Python APK patcher ទេ។ កុំយកវាទៅជំនួស `patch.mpp` របស់ YouTube។
+**Morphe bundle:** [`bundle.mpp`](bundle.mpp), **0.5.0-dev.4**។ សម្រាប់ **SimSimi 9.2.3 និង 9.2.6** (`com.ismaker.android.simsimi`, Android API 24+)។ នេះជា `.mpp` សម្រាប់ Morphe Manager មិនមែន Python APK patcher ទេ។ កុំយកវាទៅជំនួស `patch.mpp` របស់ YouTube។
+
+**Rebuild 0.5.0-dev.4:** CI បាន rebuild bundle ដើម្បីគាំទ្រ SimSimi 9.2.6 នៅលើទូរសព្ទ (សំណើ៖ Infinix Smart 9)។ Patch logic មិនបានផ្លាស់ប្ដូរទេ — CI នៅតែអនុវត្ត bundle ថ្មីលើ APK 9.2.6 ដើម `756ffb43…a288556e` និងពិនិត្យ selectors ទាំង ១២, Quick Return តែមួយ, Pull Refresh តែមួយ និង combined។ ការសាកលើឧបករណ៍ពិត (install/runtime) នៅតែ **មិនទាន់បានធ្វើ** ហើយមិនបាន publish bundle ថ្មីទៅ release ទេ។
+
 
 **ស្ថានភាពសំខាន់៖** 9.2.3 បានឆ្លង static application checks ពី build មុន។ 9.2.6 មាន Hermes និង native mapping ដាច់ដោយឡែក ហើយ CI អនុវត្ត actual MPP លើ APK 9.2.6 ដែលបាន upload។ Device runtime នៅតែមិនទាន់សាកល្បង។ បានកែផ្លូវកូដក្នុងកម្មវិធីសម្រាប់មុខងារទាំង ៦ ខាងក្រោម ប៉ុន្តែ **មិនទាន់សាកល្បងកំណែថ្មីលើទូរសព្ទ ឬបញ្ជាក់ការអនុញ្ញាតពីម៉ាស៊ីនមេទេ**។ ជាពិសេស patch Items មិនផ្ដល់ stock ឬសិទ្ធិប្រើ Items គ្មានកំណត់នៅលើម៉ាស៊ីនមេឡើយ។
 

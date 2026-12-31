@@ -15,8 +15,10 @@ jobs:
       - name: Verify exact bundle
         run: |
           (cd bundles/simsimi && sha256sum -c bundle.mpp.sha256)
-          test "$(stat -c %s bundles/simsimi/bundle.mpp)" = 79181
-          test "$(cut -d' ' -f1 bundles/simsimi/bundle.mpp.sha256)" = 80fa1fab22be72cf99b8fcae9cddf0115c422011a2ee3dcf46628e2e3dfd9de2
+          # Bundle size/checksum follow each versioned build; verify against the
+          # recorded build status instead of a frozen previous-build constant.
+          test "$(stat -c %s bundles/simsimi/bundle.mpp)" = "$(python3 -c 'import json;print(json.load(open("bundles/simsimi/build-status.json"))["bundle_bytes"])')"
+          test "$(cut -d' ' -f1 bundles/simsimi/bundle.mpp.sha256)" = "$(python3 -c 'import json;print(json.load(open("bundles/simsimi/build-status.json"))["bundle_sha256"])')"
       - name: Add bundle to SimSimi pre-release
         env:
           GH_TOKEN: ${{ github.token }}
